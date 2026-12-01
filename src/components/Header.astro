@@ -1,0 +1,22 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/articles/", label: "Articles" },
+  { href: "/experiments/", label: "Experiments" },
+  { href: "/contact/", label: "Contact" },
+];
+const isCurrent = (href: string) =>
+  href === "/" ? path === "/" : path.startsWith(href);
+---
+<header>
+  <h1>Dzaiddin Khazani</h1>
+  <nav aria-label="Primary">
+    <ul>
+      {links.map((l) => (
+        <li><a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>

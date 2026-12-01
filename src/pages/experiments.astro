@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Experiments"
+  description="Experiments with newer HTML elements and a live-data Web Component."
+>
+  <script is:inline slot="head" src="/scripts/hello-world.js" defer></script>
+  <script is:inline slot="head" src="/scripts/fact-viewer.js" defer></script>
+
+  <section class="intro">
+    <h2><strong>Experiments</strong></h2>
+    <p>
+      A playground for things I built to learn: newer HTML elements, and a Web Component
+      that loads live data. None of this is part of my main portfolio.
+    </p>
+  </section>
+
+  <section>
+    <h3>API Demo: Useless Facts</h3>
+    <p>
+      A Web Component I built to practice fetching live data, handling failures, and
+      remembering a visitor's preference. It loads a random fact from the Useless Facts API.
+    </p>
+    <button type="button" id="compact-toggle" aria-pressed="false" hidden>Compact view</button>
+    <fact-viewer>
+      <noscript><p>Enable JavaScript to load live data for this widget.</p></noscript>
+    </fact-viewer>
+  </section>
+
+  <section>
+    <h3>Template</h3>
+    <p>
+      The <code>template</code> element holds markup that the browser parses but never
+      displays. JavaScript can later clone it to stamp out new content. The card below is
+      inside a template, so it stays invisible on this page.
+    </p>
+    <template id="project-card-template">
+      <article>
+        <h4>Project Name</h4>
+        <p>A short description of the project.</p>
+        <a href="/projects/">Learn more</a>
+      </article>
+    </template>
+  </section>
+
+  <section>
+    <h3>Audio</h3>
+    <p>
+      The <code>audio</code> element plays sound. Each <code>source</code> offers a
+      different file format, and the browser picks the first one it supports.
+    </p>
+    <audio controls preload="metadata">
+      <source src="/media/sample.mp3" type="audio/mpeg" />
+      <source src="/media/sample.ogg" type="audio/ogg" />
+      <p>Your browser does not support audio. <a href="/media/sample.mp3">Download the clip</a> instead.</p>
+    </audio>
+  </section>
+
+  <section>
+    <h3>Video</h3>
+    <p>
+      The <code>video</code> element works the same way, with multiple <code>source</code>
+      formats and a poster image shown before playback.
+    </p>
+    <video controls width="480" preload="metadata" poster="/images/video-poster.jpg">
+      <source src="/media/sample.mp4" type="video/mp4" />
+      <source src="/media/sample.webm" type="video/webm" />
+      <p>Your browser does not support video. <a href="/media/sample.mp4">Download the clip</a> instead.</p>
+    </video>
+  </section>
+
+  <section>
+    <h3>Canvas</h3>
+    <p>
+      The <code>canvas</code> element is a blank drawing surface that JavaScript paints on.
+      This small fish is drawn by a short script.
+    </p>
+    <canvas id="demo-canvas" width="300" height="150">
+      Your browser does not support canvas. This is a drawing of an orange fish.
+    </canvas>
+  </section>
+
+  <section>
+    <h3>Custom Element: hello-world</h3>
+    <p>
+      <code>hello-world</code> prints a message to the browser console without changing the
+      page. Open your developer tools console to see it.
+    </p>
+    <hello-world></hello-world>
+  </section>
+
+  <section>
+    <h3>MathML</h3>
+    <p>Einstein's mass-energy equivalence, written with MathML:</p>
+    <math display="block">
+      <mrow>
+        <mi>E</mi><mo>=</mo><mi>m</mi>
+        <msup><mi>c</mi><mn>2</mn></msup>
+      </mrow>
+    </math>
+  </section>
+
+  <script is:inline>
+    const ctx = document.getElementById("demo-canvas").getContext("2d");
+    ctx.fillStyle = "#cfe8ff";
+    ctx.fillRect(0, 0, 300, 150);
+    ctx.fillStyle = "#ff9933";
+    ctx.beginPath();
+    ctx.ellipse(130, 75, 50, 28, 0, 0, Math.PI * 2);
+    ctx.moveTo(175, 75);
+    ctx.lineTo(220, 45);
+    ctx.lineTo(220, 105);
+    ctx.fill();
+    ctx.fillStyle = "black";
+    ctx.fillRect(100, 66, 8, 8);
+  </script>
+
+  <script is:inline>
+    (function () {
+      const KEY = "hw5-fact-panel-mode";
+      const viewer = document.querySelector("fact-viewer");
+      const toggle = document.querySelector("#compact-toggle");
+      if (!viewer || !toggle) return;
+
+      function readMode() {
+        try {
+          const value = localStorage.getItem(KEY);
+          return value === "compact" || value === "expanded" ? value : "expanded";
+        } catch (err) {
+          return "expanded";
+        }
+      }
+
+      function saveMode(mode) {
+        try { localStorage.setItem(KEY, mode); } catch (err) { /* already applied for this page */ }
+      }
+
+      function setMode(mode, persist) {
+        const compact = mode === "compact";
+        viewer.toggleAttribute("compact", compact);
+        toggle.setAttribute("aria-pressed", String(compact));
+        if (persist) saveMode(mode);
+      }
+
+      toggle.hidden = false;
+      setMode(readMode(), false);
+      toggle.addEventListener("click", () => {
+        setMode(viewer.hasAttribute("compact") ? "expanded" : "compact", true);
+      });
+    })();
+  </script>
+</BaseLayout>

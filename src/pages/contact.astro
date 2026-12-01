@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// TODO: put your real email address here
+const email = "dzaiddinkhazani@gmail.com";
+---
+<BaseLayout
+  title="Contact"
+  description="Get in touch about game projects, collaborations, or my writing."
+>
+  <script is:inline slot="head" src="/scripts/form.js" defer></script>
+
+  <section class="intro">
+    <h2><strong>Contact Me</strong></h2>
+    <p>
+      Want to work together, talk about a project, or share a favorite soundtrack?
+      Send a message below, or email me directly at
+      <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+  </section>
+
+  <div id="form-help">
+    <p>All fields are required.</p>
+    <ul>
+      <li>Name: up to 100 characters.</li>
+      <li>Email address: a valid address, like name@example.com.</li>
+      <li>Comments: between 10 and 1,000 characters.</li>
+    </ul>
+  </div>
+
+  <form
+    class="contact-form"
+    action="https://httpbin.org/post"
+    method="post"
+    aria-describedby="form-help"
+  >
+    <div class="form-field">
+      <label for="name">Name</label>
+      <input
+        type="text" id="name" name="name" autocomplete="name"
+        required minlength="1" maxlength="100"
+      />
+      <p class="field-error" id="name-error"></p>
+    </div>
+
+    <div class="form-field">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" autocomplete="email" required />
+      <p class="field-error" id="email-error"></p>
+    </div>
+
+    <div class="form-field">
+      <label for="comments">Comments</label>
+      <textarea
+        id="comments" name="comments" rows="6"
+        required minlength="10" maxlength="1000"
+      ></textarea>
+      <p class="field-error" id="comments-error"></p>
+    </div>
+
+    <section
+      id="info-area" class="info-area js-only"
+      aria-labelledby="info-heading" data-state="normal" hidden
+    >
+      <h2 id="info-heading">Message length</h2>
+      <p id="char-count" class="char-count"></p>
+      <p id="length-warning" class="length-warning" role="status"></p>
+    </section>
+
+    <div id="error-area" class="js-only" aria-live="polite" hidden>
+      <div id="error-panel" class="error-panel" hidden>
+        <h2 id="error-heading">Error detected. Please fix.</h2>
+        <ul id="error-list"></ul>
+      </div>
+    </div>
+
+    <input type="hidden" name="possible_bot" value="true" />
+
+    <button type="submit">Send Message</button>
+  </form>
+</BaseLayout>

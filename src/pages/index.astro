@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+// Requires the "projects" collection from Part 2.
+const featured = (await getCollection("projects"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+---
+<BaseLayout
+  title="Home"
+  description="Portfolio of game projects and writing about media by Dzaiddin Khazani."
+>
+  <section id="about">
+    <h2>About Me</h2>
+
+    <picture>
+      <source srcset="/images/headshot.webp" type="image/webp" />
+      <img src="/images/headshot.jpg" alt="Headshot of Dzaiddin" width="300" height="300" />
+    </picture>
+
+    <p>
+      Hi! My name is Dzaiddin bin Mohd Khazani, and I'm a student at UC San Diego.
+      This site showcases the games I've built in my spare time, mostly for game jams,
+      along with my writing about the media that moves me.
+    </p>
+
+    <div role="group" aria-label="Explore my work">
+      <a class="button" href="/projects/">See my projects</a>
+      <a class="button" href="/articles/">Read my writing</a>
+    </div>
+  </section>
+
+  <section id="featured">
+    <h2>Featured Projects</h2>
+    <div class="card-grid">
+      {featured.map((p) => (
+        <article class="card">
+          <a href={`/projects/${p.id}/`}>
+            <img src={p.data.thumbnail} alt={p.data.thumbnailAlt} width="320" height="180" loading="lazy" />
+            <h3>{p.data.title}</h3>
+          </a>
+          <p>{p.data.summary}</p>
+        </article>
+      ))}
+    </div>
+    <p><a href="/projects/">View all projects</a></p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>
+      Interested in working together, or want to talk about games or music?
+      <a href="/contact/">Send me a message</a>.
+    </p>
+  </section>
+</BaseLayout>
