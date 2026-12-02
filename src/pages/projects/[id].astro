@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { title, summary, jam, engine, role, itchEmbedId, progress } = entry.data;
+const { Content } = await render(entry);
+
+// Only embed when the ID is a real number (skips missing values and "TODO")
+const hasEmbed = itchEmbedId !== undefined && /^\d+$/.test(itchEmbedId);
+---
+<BaseLayout title={title} description={summary}>
+  <p><a href="/projects/">Back to all projects</a></p>
+
+  <article>
+    <header>
+      <h2>{title}</h2>
+      <p>{jam}</p>
+    </header>
+
+    {hasEmbed && (
+      <section>
+        <h3>Play It</h3>
+        <iframe
+          src={`https://itch.io/embed/${itchEmbedId}`}
+          title={`Play ${title} on itch.io`}
+          width="552"
+          height="167"
+          loading="lazy"
+        >
+          <a href={`https://itch.io/embed/${itchEmbedId}`}>Play {title} on itch.io</a>
+        </iframe>
+      </section>
+    )}
+
+    {progress !== undefined && (
+      <section>
+        <h3>Development Status</h3>
+        <label for="progress">Completion: {progress}%</label>
+        <progress id="progress" value={progress} max="100">{progress}%</progress>
+      </section>
+    )}
+
+    <section>
+      <h3>About This Project</h3>
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect x="6" y="18" width="52" height="28" rx="14" fill="#ccff99" stroke="black" stroke-width="2"/>
+        <circle cx="22" cy="32" r="5" fill="none" stroke="black" stroke-width="2"/>
+        <circle cx="42" cy="29" r="3" fill="black"/>
+        <circle cx="48" cy="35" r="3" fill="black"/>
+      </svg>
+      <Content />
+      <ul>
+        <li>Role: {role}</li>
+        <li>Tools: {engine}</li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>

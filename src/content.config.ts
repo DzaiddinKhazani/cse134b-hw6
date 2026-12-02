@@ -7,8 +7,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    order: z.number(),
     jam: z.string(),
-    date: z.coerce.date(),
     engine: z.string(),
     role: z.string(),
     itchEmbedId: z.string().optional(),

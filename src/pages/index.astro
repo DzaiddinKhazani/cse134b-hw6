@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 
 // Requires the "projects" collection from Part 2.
 const featured = (await getCollection("projects"))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 2);
 ---
 <BaseLayout
