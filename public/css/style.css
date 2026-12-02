@@ -326,35 +326,6 @@ iframe {
  
  
 /* ===== 7. Forms and buttons ===== */
-fieldset {
-  border: 2px solid var(--color-accent-soft);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  padding: var(--space);
-  margin: 0;
-  width: 100%;
-  min-width: none;
-  max-width: 40rem;
-}
-
-fieldset p{
-    max-width: none;
-}
- 
-legend {
-  font-family: var(--font-heading);
-  font-weight: bold;
-  font-size: 1.15rem;
-  float: left;
-  width: 100%;
-  padding: 0;
-  margin: 0 0 var(--space);
-}
-
-legend + p {
-    clear: both;
-}
- 
 label {
   font-weight: 600;
 }
@@ -485,8 +456,7 @@ body > footer :focus-visible {
     grid-template-columns: 1fr;
   }
  
-  /* Buttons become easier to tap */
-  #about [role="group"] button,
+  #about [role="group"] .button,
   form button {
     width: 100%;
   }
