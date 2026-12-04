@@ -6,7 +6,7 @@ A portfolio of game projects that I worked on and my writings, built with [Astro
 
 ## Build and preview
 
-**Node version tested:** `<output of node -v, e.g. v22.23.4>` (the project requires Node >= 22.23.4, set in `package.json`).
+**Node version tested:** v26.13.1 (the project requires Node >= 22.23.4, set in `package.json`).
 
 ```sh
 npm install        # install dependencies from package-lock.json
